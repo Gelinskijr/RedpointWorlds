@@ -3,7 +3,7 @@ apply plugin: 'com.android.application'
 android {
 	ndkVersion "$ndk_version"
 	defaultConfig {
-		applicationId 'net.minetest.minetest'
+		applicationId 'com.redpointgames.worlds'
 		minSdkVersion 21
 		compileSdk = 36
 		targetSdkVersion 36
@@ -44,7 +44,7 @@ android {
 		abi {
 			enable true
 			reset()
-			include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+			include 'arm64-v8a'
 		}
 	}
 
@@ -109,7 +109,13 @@ tasks.register("prepareAssets") {
 			from "${localeFolder}" into "${assetsFolder}/locale"
 		}
 
-		file("${assetsFolder}/.nomedia").text = ""
+		
+                copy {
+                    from "${projRoot}/games/voxelibre"
+                    into "${assetsFolder}/games/voxelibre"
+                }
+
+                file("${assetsFolder}/.nomedia").text = ""
 	}
 }
 
