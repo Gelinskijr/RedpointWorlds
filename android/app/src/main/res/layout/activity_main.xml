@@ -3,9 +3,23 @@
 	android:id="@+id/activity_main"
 	android:layout_width="match_parent"
 	android:layout_height="match_parent"
-	android:background="@drawable/bg">
+	android:background="#080808">
 
-	<ProgressBar
+	
+        <TextView
+            android:id="@+id/redpointTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_above="@id/progressBar"
+            android:layout_marginBottom="24dp"
+            android:text="REDPOINT WORLDS"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"
+            android:letterSpacing="0.18"
+            android:textSize="30sp" />
+
+        <ProgressBar
 		android:id="@+id/progressBar"
 		style="@style/CustomProgressBar"
 		android:layout_width="match_parent"
@@ -15,6 +29,8 @@
 		android:layout_marginRight="90dp"
 		android:indeterminate="false"
 		android:max="100"
+       android:progressTint="#E53935"
+       android:progressBackgroundTint="#252525"
 		android:visibility="gone"
 		tools:visibility="visible" />
 

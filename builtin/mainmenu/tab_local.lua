@@ -208,11 +208,11 @@ local function get_formspec(tabview, name, tabdata)
 	retval = retval .. "container[5.25,4.875]"
 	if world then
 		retval = retval ..
-				"button[0,0;3.225,0.8;world_delete;".. fgettext("Delete") .. "]" ..
-				"button[3.325,0;3.225,0.8;world_configure;".. fgettext("Select Mods") .. "]"
+				"button[0,0;3.225,0.8;world_delete;".. "EXCLUIR" .. "]" ..
+				"button[3.325,0;3.225,0.8;world_configure;".. "MODIFICACOES" .. "]"
 	end
 	retval = retval ..
-			"button[6.65,0;3.225,0.8;world_create;".. fgettext("New") .. "]" ..
+			"button[6.65,0;3.225,0.8;world_create;".. "CRIAR MUNDO" .. "]" ..
 			"container_end[]" ..
 			"container[0.375,0.375]" ..
 			creative ..
@@ -220,7 +220,7 @@ local function get_formspec(tabview, name, tabdata)
 			host ..
 			"container_end[]" ..
 			"container[5.25,0.375]" ..
-			"label[0,0.2;".. fgettext("Select World:") .. "]"..
+			"label[0,0.2;".. "SEUS MUNDOS:" .. "]"..
 			"textlist[0,0.5;9.875,3.9;sp_worlds;" ..
 			menu_render_worldlist() ..
 			";" .. index .. "]" ..
@@ -263,7 +263,7 @@ local function get_formspec(tabview, name, tabdata)
 		retval = retval .. "container_end[]"
 	elseif world then
 		retval = retval ..
-				"button[10.1875,5.925;4.9375,0.8;play;" .. fgettext("Play Game") .. "]"
+				"button[10.1875,5.925;4.9375,0.8;play;" .. "JOGAR AGORA" .. "]"
 	end
 
 	return retval
@@ -469,7 +469,7 @@ end
 --------------------------------------------------------------------------------
 return {
 	name = "local",
-	caption = fgettext("Start Game"),
+	caption = "JOGAR",
 	cbf_formspec = get_formspec,
 	cbf_button_handler = main_button_handler,
 	on_change = on_change

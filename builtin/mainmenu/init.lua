@@ -109,23 +109,23 @@ local function init_globals()
 	-- Create main tabview
 	local tv_main = tabview_create("maintab", {x = MAIN_TAB_W, y = MAIN_TAB_H}, {x = 0, y = 0})
 
-	tv_main:set_autosave_tab(true)
+	tv_main:set_autosave_tab(false)
 	tv_main:add(tabs.local_game)
 	tv_main:add(tabs.play_online)
-	tv_main:add(tabs.content)
+	-- Content browser disabled
 	tv_main:add(tabs.about)
 
 	tv_main:set_global_event_handler(main_event_handler)
 	tv_main:set_fixed_size(false)
 
 	local last_tab = core.settings:get("maintab_LAST")
-	if last_tab and tv_main.current_tab ~= last_tab then
+	if last_tab and last_tab ~= "content" and tv_main.current_tab ~= last_tab then
 		tv_main:set_tab(last_tab)
 	end
 
 	tv_main:set_end_button({
 		icon = defaulttexturedir .. "settings_btn.png",
-		label = fgettext("Settings"),
+		label = "CONFIGURACOES",
 		name = "open_settings",
 		on_click = function(tabview)
 			local dlg = create_settings_dlg()
@@ -146,7 +146,7 @@ local function init_globals()
 	check_reinstall_mtg(parent)
 
 	-- asynchronous, will only be shown if we're still on "maintab"
-	check_new_version()
+	-- Engine update check disabled
 end
 
 assert(os.execute == nil)

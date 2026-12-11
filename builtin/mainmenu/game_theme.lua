@@ -5,7 +5,7 @@
 mm_game_theme = {}
 
 local COLORS = {
-	dark = { clouds = "#1c2a47", sky = "#090b1a" },
+	dark = { clouds = "#281014", sky = "#080808" },
 	light = { clouds = "#f0f0ff", sky = "#8cbafa" },
 	halloween = { clouds = "#d2691e", sky = "#1a0b2e" },
 }
@@ -69,7 +69,7 @@ function mm_game_theme.set_game(gamedetails)
 	mm_game_theme.gameid = gamedetails.id
 	mm_game_theme.set_music(gamedetails)
 
-	core.set_topleft_text(gamedetails.name)
+	core.set_topleft_text("REDPOINT WORLDS")
 
 	local have_bg = false
 	local have_overlay = mm_game_theme.set_game_single("overlay", gamedetails)
