@@ -272,7 +272,7 @@ local function create_world_formspec(dialogdata)
 	end
 
 	local retval =
-		"size[12.25,7.4,true]" ..
+		"size[12.25,7.4,true]bgcolor[#343434;true]" ..
 		"style_type[button;bgimg=" .. defaulttexturedir .. "rp_button_normal.png;bgimg_hovered=" .. defaulttexturedir .. "rp_button_hover.png;bgimg_pressed=" .. defaulttexturedir .. "rp_button_pressed.png;border=false;textcolor=#FFFFFF]" ..
 
 		-- Left side
@@ -286,13 +286,13 @@ local function create_world_formspec(dialogdata)
 
 		retval = retval .. "field[0.3,1.7;6,0.5;te_seed;" ..
 				-- TRANSLATORS: Value for randomness
-				fgettext("Seed") ..
+				"Semente" ..
 				";".. core.formspec_escape(dialogdata.seed) .. "]"
 
 	end
 
 	retval = retval ..
-		"label[0,2;" .. fgettext("Mapgen") .. "]"..
+		"label[0,2;" .. "Tipo de terreno" .. "]"..
 		"dropdown[0,2.5;6.3;dd_mapgen;" .. mglist .. ";" .. selindex .. "]"
 
 	-- Warning when making a devtest world

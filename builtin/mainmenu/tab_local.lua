@@ -163,7 +163,8 @@ local function get_formspec(tabview, name, tabdata)
 			"button[5.25,", button_y, ";5,1.2;game_open_cdb;", fgettext("Install a game"), "]"})
 	end
 
-	local retval = ""
+	local retval = "style_type[textlist;bgcolor=#202020;textcolor=#FFFFFF]" ..
+		"box[0.15,0.1;4.85,5.65;#484848]box[5.1,0.1;10.2,5.65;#484848]"
 
 	local index = core.get_textlist_index("sp_worlds") or filterlist.get_current_index(menudata.worldlist,
 				tonumber(core.settings:get("mainmenu_last_selected_world"))) or 0
@@ -189,17 +190,17 @@ local function get_formspec(tabview, name, tabdata)
 
 	if world then
 		if disabled_settings["creative_mode"] == nil then
-			creative = "checkbox[0,"..y..";cb_creative_mode;".. fgettext("Creative Mode") .. ";" ..
+			creative = "checkbox[0,"..y..";cb_creative_mode;".. "Modo criativo" .. ";" ..
 				dump(core.settings:get_bool("creative_mode")) .. "]"
 			y = y + yo
 		end
 		if disabled_settings["enable_damage"] == nil then
-			damage = "checkbox[0,"..y..";cb_enable_damage;".. fgettext("Enable Damage") .. ";" ..
+			damage = "checkbox[0,"..y..";cb_enable_damage;".. "Ativar dano" .. ";" ..
 				dump(core.settings:get_bool("enable_damage")) .. "]"
 			y = y + yo
 		end
 		if disabled_settings["enable_server"] == nil then
-			host = "checkbox[0,"..y..";cb_server;".. fgettext("Host Server") ..";" ..
+			host = "checkbox[0,"..y..";cb_server;".. "Hospedar mundo" ..";" ..
 				dump(core.settings:get_bool("enable_server")) .. "]"
 			y = y + yo
 		end
@@ -209,7 +210,7 @@ local function get_formspec(tabview, name, tabdata)
 	if world then
 		retval = retval ..
 				"button[0,0;3.225,0.8;world_delete;".. "EXCLUIR" .. "]" ..
-				"button[3.325,0;3.225,0.8;world_configure;".. "MODIFICACOES" .. "]"
+				"button[3.325,0;3.225,0.8;world_configure;".. "Complementos" .. "]"
 	end
 	retval = retval ..
 			"button[6.65,0;3.225,0.8;world_create;".. "Criar novo" .. "]" ..
@@ -220,7 +221,7 @@ local function get_formspec(tabview, name, tabdata)
 			host ..
 			"container_end[]" ..
 			"container[5.25,0.375]" ..
-			"label[0,0.2;".. "SEUS MUNDOS:" .. "]"..
+			"label[0,0.2;".. "Meus mundos" .. "]"..
 			"textlist[0,0.5;9.875,3.9;sp_worlds;" ..
 			menu_render_worldlist() ..
 			";" .. index .. "]" ..

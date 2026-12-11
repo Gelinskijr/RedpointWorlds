@@ -306,12 +306,7 @@ void RenderingEngine::draw_load_screen(const std::wstring &text,
 	auto *driver = get_video_driver();
 
 	driver->setFog(m_menu_sky_color);
-	driver->beginScene(true, true, m_menu_sky_color);
-
-	if (g_settings->getBool("menu_clouds")) {
-		g_menuclouds->step(dtime * 3);
-		g_menucloudsmgr->drawAll();
-	}
+	driver->beginScene(true, true, video::SColor(255, 35, 35, 35));
 
 	int percent_min = 0;
 	int percent_max = percent;

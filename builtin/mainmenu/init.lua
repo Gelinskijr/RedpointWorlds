@@ -133,13 +133,13 @@ local home
  return table.concat({
  "formspec_version[6]size[15.5,8.5]real_coordinates[true]bgcolor[;neither]",
  "style_type[button;bgimg=" .. defaulttexturedir .. "rp_button_normal.png;bgimg_hovered=" .. defaulttexturedir .. "rp_button_hover.png;bgimg_pressed=" .. defaulttexturedir .. "rp_button_pressed.png;border=false;textcolor=#FFFFFF]",
- "image[3.1,0.35;9.3,2.15;" .. defaulttexturedir .. "rp_title.png]",
+ "image[1.65,0.45;12.2,2.44;" .. defaulttexturedir .. "rp_title.png]",
  "image[11.3,2.6;2.6,5.2;" .. defaulttexturedir .. "rp_character.png]",
- "button[4.6,3.0;6.0,0.9;rp_play;Jogar]",
- "button[4.6,4.05;6.0,0.9;rp_settings;Configuracoes]",
- "button[4.6,5.1;6.0,0.9;rp_credits;Creditos]",
- "button[4.6,6.15;6.0,0.9;rp_exit;Sair]",
- "label[0.25,8.15;Redpoint Games]label[13.1,8.15;Alpha 0.3]"
+ "button[4.15,3.0;6.8,0.9;rp_play;Jogar]",
+ "button[4.15,4.05;6.8,0.9;rp_settings;Configurações]",
+ "button[4.15,5.1;6.8,0.9;rp_credits;Créditos]",
+ "button[4.15,6.15;6.8,0.9;rp_exit;Sair]",
+ "label[0.25,8.15;Redpoint Games]label[13.1,8.15;Alpha 0.4]"
  }) end,
  function(self, fields)
  if fields.rp_play or fields.rp_credits then
