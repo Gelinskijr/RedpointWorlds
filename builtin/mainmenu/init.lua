@@ -64,16 +64,6 @@ local function main_event_handler(tabview, event)
 end
 
 local function init_globals()
-	-- Permanent warning if on an unoptimized debug build
-	if core.is_debug_build() then
-		local set_topleft_text = core.set_topleft_text
-		core.set_topleft_text = function(s)
-			s = (s or "") .. "\n"
-			s = s .. core.colorize("#f22", core.gettext("Debug build, expect worse performance"))
-			set_topleft_text(s)
-		end
-	end
-
 	-- Init gamedata
 	gamedata.worldindex = 0
 
@@ -113,9 +103,10 @@ local function init_globals()
 	tv_main:add(tabs.local_game)
 	tv_main:add(tabs.play_online)
 	-- Content browser disabled
+	tabs.about.caption = "Creditos"
 	tv_main:add(tabs.about)
 
-	tv_main:set_global_event_handler(main_event_handler)
+	
 	tv_main:set_fixed_size(false)
 
 	local last_tab = core.settings:get("maintab_LAST")
@@ -136,12 +127,60 @@ local function init_globals()
 		end,
 	})
 
-	ui.set_default("maintab")
-	tv_main:show()
+
+local home
+ home = dialog_create("redpoint_home", function()
+ return table.concat({
+ "formspec_version[6]size[15.5,8.5]real_coordinates[true]bgcolor[;neither]",
+ "style_type[button;bgimg=" .. defaulttexturedir .. "rp_button_normal.png;bgimg_hovered=" .. defaulttexturedir .. "rp_button_hover.png;bgimg_pressed=" .. defaulttexturedir .. "rp_button_pressed.png;border=false;textcolor=#FFFFFF]",
+ "image[3.1,0.35;9.3,2.15;" .. defaulttexturedir .. "rp_title.png]",
+ "image[11.3,2.6;2.6,5.2;" .. defaulttexturedir .. "rp_character.png]",
+ "button[4.6,3.0;6.0,0.9;rp_play;Jogar]",
+ "button[4.6,4.05;6.0,0.9;rp_settings;Configuracoes]",
+ "button[4.6,5.1;6.0,0.9;rp_credits;Creditos]",
+ "button[4.6,6.15;6.0,0.9;rp_exit;Sair]",
+ "label[0.25,8.15;Redpoint Games]label[13.1,8.15;Alpha 0.3]"
+ }) end,
+ function(self, fields)
+ if fields.rp_play or fields.rp_credits then
+ self:hide()
+ tv_main:set_tab(fields.rp_play and "local" or "about")
+ tv_main:show()
+ return true
+ elseif fields.rp_settings then
+ self:hide()
+ local dlg = create_settings_dlg()
+ dlg:set_parent(self)
+ dlg:show()
+ return true
+ elseif fields.rp_exit then core.close(); return true end
+ end,
+ function(event)
+ if event == "DialogShow" then
+ mm_game_theme.set_engine(true)
+ core.set_background("background", defaulttexturedir .. "menu_background.png")
+ return true
+ elseif event == "MenuQuit" then core.close(); return true end
+ return false
+ end)
+ tv_main:set_global_button_handler(function(tabview, fields)
+ if fields.rp_back then tabview:hide(); home:show(); return true end
+ end)
+ tv_main:set_global_event_handler(function(tabview, event)
+    if event == "MenuQuit" then
+        tabview:hide()
+        home:show()
+        return true
+    end
+    return main_event_handler(tabview, event)
+end)
+
+ui.set_default("redpoint_home")
+	home:show()
 	ui.update()
 
 	-- synchronous, chain parents to only show one at a time
-	local parent = tv_main
+	local parent = home
 	parent = migrate_keybindings(parent)
 	check_reinstall_mtg(parent)
 

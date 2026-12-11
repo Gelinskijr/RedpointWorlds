@@ -273,11 +273,12 @@ local function create_world_formspec(dialogdata)
 
 	local retval =
 		"size[12.25,7.4,true]" ..
+		"style_type[button;bgimg=" .. defaulttexturedir .. "rp_button_normal.png;bgimg_hovered=" .. defaulttexturedir .. "rp_button_hover.png;bgimg_pressed=" .. defaulttexturedir .. "rp_button_pressed.png;border=false;textcolor=#FFFFFF]" ..
 
 		-- Left side
 		"container[0,0]"..
 		"field[0.3,0.6;6,0.5;te_world_name;" ..
-		fgettext("World name") ..
+		"Nome do mundo" ..
 		";" .. core.formspec_escape(dialogdata.worldname) .. "]" ..
 		"set_focus[te_world_name;false]"
 
@@ -316,8 +317,8 @@ local function create_world_formspec(dialogdata)
 
 		-- Menu buttons
 		"container[0,6.9]"..
-		"button[3.25,0;3,0.5;world_create_cancel;" .. fgettext("Cancel") .. "]" ..
-		"button[6.25,0;3,0.5;world_create_confirm;" .. fgettext("Create") .. "]" ..
+		"button[3.25,0;3,0.5;world_create_cancel;" .. "Voltar" .. "]" ..
+		"button[6.25,0;3,0.5;world_create_confirm;" .. "Criar mundo" .. "]" ..
 		"container_end[]"
 
 	return retval

@@ -212,7 +212,7 @@ local function get_formspec(tabview, name, tabdata)
 				"button[3.325,0;3.225,0.8;world_configure;".. "MODIFICACOES" .. "]"
 	end
 	retval = retval ..
-			"button[6.65,0;3.225,0.8;world_create;".. "CRIAR MUNDO" .. "]" ..
+			"button[6.65,0;3.225,0.8;world_create;".. "Criar novo" .. "]" ..
 			"container_end[]" ..
 			"container[0.375,0.375]" ..
 			creative ..
@@ -263,7 +263,7 @@ local function get_formspec(tabview, name, tabdata)
 		retval = retval .. "container_end[]"
 	elseif world then
 		retval = retval ..
-				"button[10.1875,5.925;4.9375,0.8;play;" .. "JOGAR AGORA" .. "]"
+				"button[10.1875,5.925;4.9375,0.8;play;" .. "Jogar" .. "]"
 	end
 
 	return retval
@@ -454,7 +454,7 @@ local function on_change(type)
 			mm_game_theme.set_engine()
 		end
 
-		if singleplayer_refresh_gamebar() then
+		if #pkgmgr.games > 1 and singleplayer_refresh_gamebar() then
 			ui.find_by_name("game_button_bar"):show()
 		end
 	elseif type == "LEAVE" then
@@ -469,7 +469,7 @@ end
 --------------------------------------------------------------------------------
 return {
 	name = "local",
-	caption = "JOGAR",
+	caption = "Mundos",
 	cbf_formspec = get_formspec,
 	cbf_button_handler = main_button_handler,
 	on_change = on_change

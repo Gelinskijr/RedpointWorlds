@@ -236,7 +236,7 @@ void set_default_settings()
 	settings->setDefault("show_debug", "false");
 	settings->setDefault("opengl_debug", "false");
 #else
-	settings->setDefault("show_debug", "true");
+	settings->setDefault("show_debug", "false");
 	settings->setDefault("opengl_debug", "true");
 #endif
 	settings->setDefault("fsaa", "2");
