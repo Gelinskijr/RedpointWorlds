@@ -163,8 +163,8 @@ local function get_formspec(tabview, name, tabdata)
 			"button[5.25,", button_y, ";5,1.2;game_open_cdb;", fgettext("Install a game"), "]"})
 	end
 
-	local retval = "style_type[textlist;bgcolor=#202020;textcolor=#FFFFFF]" ..
-		"box[0.15,0.1;4.85,5.65;#484848]box[5.1,0.1;10.2,5.65;#484848]"
+	local retval = "style_type[textlist;bgcolor=#303030;textcolor=#FFFFFF]" ..
+		"box[0.15,0.1;4.85,5.9;#383838]box[5.1,0.1;10.2,5.9;#484848]"
 
 	local index = core.get_textlist_index("sp_worlds") or filterlist.get_current_index(menudata.worldlist,
 				tonumber(core.settings:get("mainmenu_last_selected_world"))) or 0
@@ -183,6 +183,9 @@ local function get_formspec(tabview, name, tabdata)
 	local disabled_settings = get_disabled_settings(game)
 
 	local creative, damage, host = "", "", ""
+	if not world then
+		retval = retval .. "label[0.4,0.65;Seus mundos]label[0.4,1.3;Crie um mundo para comecar.]"
+	end
 
 	-- Y offsets for game settings checkboxes
 	local y = 0.2
@@ -206,14 +209,14 @@ local function get_formspec(tabview, name, tabdata)
 		end
 	end
 
-	retval = retval .. "container[5.25,4.875]"
+	retval = retval .. "button[5.25,0.25;9.875,0.85;world_create;Criar novo mundo]" .. "container[5.25,4.875]"
 	if world then
 		retval = retval ..
 				"button[0,0;3.225,0.8;world_delete;".. "EXCLUIR" .. "]" ..
 				"button[3.325,0;3.225,0.8;world_configure;".. "Complementos" .. "]"
 	end
 	retval = retval ..
-			"button[6.65,0;3.225,0.8;world_create;".. "Criar novo" .. "]" ..
+			
 			"container_end[]" ..
 			"container[0.375,0.375]" ..
 			creative ..
@@ -221,8 +224,8 @@ local function get_formspec(tabview, name, tabdata)
 			host ..
 			"container_end[]" ..
 			"container[5.25,0.375]" ..
-			"label[0,0.2;".. "Meus mundos" .. "]"..
-			"textlist[0,0.5;9.875,3.9;sp_worlds;" ..
+			"label[0,1.0;".. "Meus mundos (" .. #list .. ")" .. "]"..
+			"textlist[0,1.3;9.875,3.1;sp_worlds;" ..
 			menu_render_worldlist() ..
 			";" .. index .. "]" ..
 			"container_end[]"

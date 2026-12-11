@@ -69,21 +69,21 @@ function mm_game_theme.set_game(gamedetails)
 	mm_game_theme.gameid = gamedetails.id
 	mm_game_theme.set_music(gamedetails)
 
-	core.set_topleft_text("REDPOINT WORLDS")
+	core.set_topleft_text("")
 
 	local have_bg = false
 	local have_overlay = mm_game_theme.set_game_single("overlay", gamedetails)
 
 	if not have_overlay then
-		have_bg = mm_game_theme.set_game_single("background", gamedetails)
+		have_bg = core.set_background("background", defaulttexturedir .. "menu_background.png")
 	end
 
 	mm_game_theme.clear_single("header")
 	mm_game_theme.clear_single("footer")
 	core.set_clouds(false)
 
-	mm_game_theme.set_game_single("header", gamedetails)
-	mm_game_theme.set_game_single("footer", gamedetails)
+	-- Header reserved for Redpoint home
+	-- Original credits remain in credits and license files
 
 	local c = COLORS[core.settings:get("menu_theme")]
 	if not core.settings:has("menu_theme") and os.date("%m-%d") == "10-31" then

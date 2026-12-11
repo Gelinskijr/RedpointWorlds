@@ -536,12 +536,12 @@ local function get_formspec(dialogdata)
 		"formspec_version[6]",
 		"size[", tostring(tabsize.width), ",", tostring(tabsize.height + extra_h), "]",
 		core.settings:get_bool("touch_gui") and "padding[0.01,0.01]" or "",
-		"bgcolor[#343434;true]",
+		"bgcolor[#303030;true]",
 
 		-- HACK: this is needed to allow resubmitting the same formspec
 		formspec_show_hack and " " or "",
 
-		"box[0,0;", tostring(tabsize.width), ",", tostring(tabsize.height), ";#0000008C]",
+		"box[0,0;", tostring(tabsize.width), ",", tostring(tabsize.height), ";#484848]",
 
 		("button[0,%f;%f,0.8;back;%s]"):format(
 				tabsize.height + 0.2, back_w,
@@ -575,7 +575,7 @@ local function get_formspec(dialogdata)
 		("scroll_container[0.25,1.25;%f,%f;leftscroll;vertical;0.1;0]"):format(
 			left_pane_width, tabsize.height - 1.5),
 		"style_type[button;border=true;bgcolor=#777777]",
-		"style_type[button:hover;border=true;bgcolor=#568936]",
+		"style_type[button:hovered;border=true;bgcolor=#568936]",
 	}
 
 	local y = 0
@@ -583,7 +583,7 @@ local function get_formspec(dialogdata)
 	for _, other_page in ipairs(filtered_pages) do
 		if other_page.section ~= last_section then
 			fs[#fs + 1] = ("label[0.1,%f;%s]"):format(
-				y + 0.41, core.colorize("#ff0", fgettext(other_page.section)))
+				y + 0.41, core.colorize("#FFFFFF", fgettext(other_page.section)))
 			last_section = other_page.section
 			y = y + 0.82
 		end

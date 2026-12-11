@@ -81,12 +81,15 @@ local function get_formspec(self)
 		tab_header_size.width = tab_header_size.width - end_button_size - 0.1
 	end
 
+	if self.name == "maintab" then
+		prepend = (prepend or "") .. "padding[0.01,0.01]"
+	end
 	local formspec = (prepend or "")
-	formspec = formspec .. ("bgcolor[;neither]container[0,%f]box[0,0;%f,%f;#343434FF]"):format(
+	formspec = formspec .. ("bgcolor[#303030;true]container[0,%f]box[0,0;%f,%f;#343434FF]"):format(
 			TABHEADER_H, orig_tsize.width, orig_tsize.height)
 	formspec = formspec .. "style_type[button;bgimg=" .. defaulttexturedir .. "rp_button_normal.png;bgimg_hovered=" .. defaulttexturedir .. "rp_button_hover.png;bgimg_pressed=" .. defaulttexturedir .. "rp_button_pressed.png;border=false;textcolor=#FFFFFF]" .. self:tab_header(tab_header_size) .. content
 	if self.name == "maintab" then
-		formspec = formspec .. "button[0.3,6.05;2.5,0.75;rp_back;Voltar]"
+		formspec = formspec .. "button[0.3,6.25;2.5,0.75;rp_back;Voltar]"
 	end
 
 	if self.end_button then
